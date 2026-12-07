@@ -17,7 +17,7 @@
     ['阴暗角落', '/dark-corner/'],
     ['工具箱', '/toolbox/'],
     ['更新日志', '/changelog/'],
-    ['千禧年', '/y2k/']
+    ['回到未来', '/y2k/']
   ];
 
   function build() {
