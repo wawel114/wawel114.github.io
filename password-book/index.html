@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>wawel</title><meta name="author" content="wawel"><meta name="copyright" content="wawel"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="把一段密码藏进一张普通图片里，只有拿到这张图、并且知道怎么用的人才能读出来。所有运算都在你自己的浏览器里完成，图片和密码不会传到任何服务器上。   a.png 就是密码本本身，谁拿到它谁就能读出密码，别上传网盘、别发网上。它必须是 PNG 原图，一个像素都不能改：压缩、截图、转格式、发聊天软件再存回来，都会毁掉密码。        写入密码     读取密码           选一张新图">
+<meta property="og:type" content="website">
+<meta property="og:title" content="图片密码本">
+<meta property="og:url" content="https://wawel114.github.io/password-book/index.html">
+<meta property="og:site_name" content="wawel">
+<meta property="og:description" content="把一段密码藏进一张普通图片里，只有拿到这张图、并且知道怎么用的人才能读出来。所有运算都在你自己的浏览器里完成，图片和密码不会传到任何服务器上。   a.png 就是密码本本身，谁拿到它谁就能读出密码，别上传网盘、别发网上。它必须是 PNG 原图，一个像素都不能改：压缩、截图、转格式、发聊天软件再存回来，都会毁掉密码。        写入密码     读取密码           选一张新图">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wawel114.github.io/img/avatar.jpg">
+<meta property="article:author" content="wawel">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://wawel114.github.io/img/avatar.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/favicon.png"><link rel="canonical" href="https://wawel114.github.io/password-book/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '图片密码本',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><link rel="stylesheet" href="/css/custom.css?v=96c55629cb"><link rel="stylesheet" href="/css/y2k.css?v=b9eddcfac3"><link rel="stylesheet" href="/css/recent-updates.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/changelog/"><i class="fa-fw fas fa-clipboard-list"></i><span> 更新日志</span></a></div><div class="menus_item"><a class="site-page" href="/password-book/"><i class="fa-fw fas fa-key"></i><span> 密码本</span></a></div><div class="menus_item"><a class="site-page" href="/y2k/"><i class="fa-fw fas fa-window-maximize"></i><span> 回到未来</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url(/img/banner.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">wawel</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/changelog/"><i class="fa-fw fas fa-clipboard-list"></i><span> 更新日志</span></a></div><div class="menus_item"><a class="site-page" href="/password-book/"><i class="fa-fw fas fa-key"></i><span> 密码本</span></a></div><div class="menus_item"><a class="site-page" href="/y2k/"><i class="fa-fw fas fa-window-maximize"></i><span> 回到未来</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">wawel</h1></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="container" id="article-container"><div class="pw-wrap">
+  <p class="pw-lead">把一段密码藏进一张普通图片里，只有拿到这张图、并且知道怎么用的人才能读出来。所有运算都在你自己的浏览器里完成，图片和密码不会传到任何服务器上。</p>
+  <div class="pw-warn">a.png 就是密码本本身，谁拿到它谁就能读出密码，别上传网盘、别发网上。它必须是 PNG 原图，一个像素都不能改：压缩、截图、转格式、发聊天软件再存回来，都会毁掉密码。</div>
+  <div class="pw-tabs">
+    <button type="button" class="on" id="pw-tab-write">写入密码</button>
+    <button type="button" id="pw-tab-read">读取密码</button>
+  </div>
+  <div class="pw-panel on" id="pw-panel-write">
+    <label for="pw-file-write">选一张新图</label>
+    <input type="file" id="pw-file-write" accept="image/*">
+    <label for="pw-pass">要藏进去的密码</label>
+    <input type="text" id="pw-pass" placeholder="最长 100 字节，中文按 UTF-8 算">
+    <button type="button" class="pw-btn" id="pw-btn-write">生成 a.png 和 b.png</button>
+    <div class="pw-msg" id="pw-msg-write"></div>
+    <div class="pw-a-save" id="pw-a-save-wrap" style="display:none">
+      <button type="button" class="pw-btn-save" id="pw-a-save">是否保存密码本 a.png？</button>
+      <div class="pw-tip">a.png 不留在页面上。点一下，选下载或另存为；关掉页面就没了。</div>
+    </div>
+    <div class="pw-grid single" id="pw-grid-write" style="display:none">
+      <div class="pw-item"><div class="pw-label">b.png　写着密码，别外传</div><img id="pw-b" alt="密码图 b.png" loading='lazy'><a id="pw-b-dl" download="b.png">下载 b.png</a></div>
+    </div>
+  </div>
+  <div class="pw-panel" id="pw-panel-read">
+    <label for="pw-file-read">上传你的 a.png</label>
+    <input type="file" id="pw-file-read" accept="image/png">
+    <button type="button" class="pw-btn" id="pw-btn-read">读出密码</button>
+    <div class="pw-msg" id="pw-msg-read"></div>
+    <div class="pw-pwbox" id="pw-pwbox" style="display:none"></div>
+    <div class="pw-grid" id="pw-grid-read" style="display:none">
+      <div class="pw-item"><div class="pw-label">b.png　写着密码的图（重画）</div><img id="pw-b-read" alt="重画的密码图" loading='lazy'><a id="pw-b-read-dl" download="b.png">下载 b.png</a></div>
+    </div>
+  </div>
+  <div class="pw-foot">
+    <p>和桌面版完全互通：这里生成的 a.png 能用桌面工具读，桌面工具生成的 a.png 也能在这里读。前提是 PNG 原图没被改动。</p>
+    <p>读取时只认 <code>512×512</code> 的 PNG。上传其它尺寸的图，页面会先裁成正方形再缩放，生成的 a.png 固定是 512×512。</p>
+  </div>
+</div>
+<style>/* 图片密码本页面专用样式（由 page 生成器内联，不全局加载） */
+.pw-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.pw-wrap .pw-lead {
+  font-size: 15px;
+  line-height: 1.9;
+  opacity: .85;
+  margin: 0 0 22px;
+}
+.pw-wrap .pw-warn {
+  border-left: 3px solid #c0523f;
+  background: rgba(192, 82, 63, .08);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+.pw-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.pw-tabs button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid rgba(128, 128, 128, .35);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+.pw-tabs button.on {
+  border-color: #c0523f;
+  background: rgba(192, 82, 63, .12);
+  color: #c0523f;
+  font-weight: 600;
+}
+.pw-panel { display: none; }
+.pw-panel.on { display: block; }
+.pw-panel label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  opacity: .9;
+}
+.pw-panel input[type=file],
+.pw-panel input[type=text] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid rgba(128, 128, 128, .35);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, .06);
+  color: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.pw-panel input[type=text]::placeholder { opacity: .5; }
+.pw-panel input[type=file]::file-selector-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-right: 12px;
+  background: rgba(192, 82, 63, .15);
+  color: #c0523f;
+  cursor: pointer;
+}
+.pw-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #c0523f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+.pw-btn:hover { background: #a84534; }
+.pw-btn:disabled { opacity: .55; cursor: wait; }
+.pw-msg { font-size: 14px; line-height: 1.7; margin-top: 14px; min-height: 20px; opacity: .85; }
+.pw-msg.err { color: #c0523f; }
+.pw-a-save {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px dashed rgba(192, 82, 63, .6);
+  border-radius: 10px;
+  background: rgba(192, 82, 63, .06);
+}
+.pw-btn-save {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c0523f;
+  border-radius: 8px;
+  background: transparent;
+  color: #c0523f;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+.pw-btn-save:hover { background: rgba(192, 82, 63, .12); }
+.pw-btn-save:disabled { opacity: .5; cursor: wait; }
+.pw-tip { font-size: 12px; line-height: 1.6; opacity: .7; margin-top: 8px; }
+.pw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.pw-grid.single { grid-template-columns: 1fr; }
+.pw-grid .pw-item { text-align: center; }
+.pw-grid .pw-label { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.pw-grid img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, .25);
+  display: block;
+  margin: 0 auto;
+  image-rendering: auto;
+}
+.pw-grid a {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #c0523f;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.pw-pwbox {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px dashed #c0523f;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  word-break: break-all;
+  color: #c0523f;
+}
+.pw-foot {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(128, 128, 128, .2);
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: .7;
+}
+.pw-foot code {
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, .12);
+}
+@media (max-width: 600px) {
+  .pw-grid { grid-template-columns: 1fr; }
+  .pw-wrap .pw-lead { font-size: 14px; }
+}
+</style>
+<script src="/js/pw-constants.js"></script>
+<script src="/js/pw-core.js"></script>
+<script src="/js/pw-ui.js"></script></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By wawel</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><div class="js-pjax"></div><script src="/js/mobile-nav-capsules.js?v=388c20e6e3"></script><script src="/js/mobile-post-card.js?v=ca5b371865"></script><script src="/js/section-nav.js?v=9a3b101434"></script><script src="/js/mobile-post-cover.js?v=9f01644d9d"></script><script src="/js/y2k-aging.js?v=4b35a8e526"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章 / 工具名" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div></body></html>
