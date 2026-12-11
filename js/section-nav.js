@@ -17,6 +17,7 @@
     ['阴暗角落', '/dark-corner/'],
     ['工具箱', '/toolbox/'],
     ['密码本', '/password-book/'],
+    ['相册', '/album/'],
     ['更新日志', '/changelog/'],
     ['回到未来', '/y2k/']
   ];

@@ -1,0 +1,180 @@
+/* 相册页专用样式（由 album-page.js 内联，只在 /album/ 加载） */
+.alb-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 0 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.alb-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 4px 0 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(192, 82, 63, .3);
+}
+.alb-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.alb-sub {
+  font-size: 13px;
+  opacity: .55;
+}
+
+/* 网格：桌面 3 列，窄屏 2 列，手机 1 列 */
+.alb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.alb-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(192, 82, 63, .18);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card-bg, rgba(255, 255, 255, .5));
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  transition: transform .22s, box-shadow .22s, border-color .22s;
+}
+.alb-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(192, 82, 63, .5);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .1);
+}
+
+.alb-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: rgba(128, 128, 128, .08);
+}
+.alb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* 预览磨砂：只糊缩略图，灯箱里仍是清晰原图 */
+  filter: blur(10px);
+  transform: scale(1.14);
+  transition: transform .3s;
+}
+.alb-card:hover .alb-thumb img { transform: scale(1.18); }
+
+.alb-name {
+  display: block;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-top: 1px solid rgba(192, 82, 63, .16);
+  word-break: break-all;
+}
+
+/* 灯箱 */
+.alb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px;
+  background: rgba(0, 0, 0, .88);
+}
+.alb-lightbox[hidden] { display: none; }
+.alb-lb-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: min(80vw, 900px);
+}
+.alb-lb-figure img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+.alb-lb-figure figcaption {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #eee;
+}
+.alb-lb-name { font-size: 15px; font-weight: 600; }
+.alb-lb-dl {
+  font-size: 13px;
+  color: #f0a898;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+.alb-lb-close, .alb-lb-prev, .alb-lb-next {
+  position: absolute;
+  border: 0;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  line-height: 1;
+  transition: background .2s;
+}
+.alb-lb-close:hover, .alb-lb-prev:hover, .alb-lb-next:hover { background: rgba(255, 255, 255, .28); }
+.alb-lb-close { top: 20px; right: 20px; }
+.alb-lb-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.alb-lb-next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+.alb-empty {
+  padding: 48px 20px;
+  text-align: center;
+  border: 1px dashed rgba(192, 82, 63, .4);
+  border-radius: 12px;
+  background: rgba(192, 82, 63, .04);
+  font-size: 14px;
+  line-height: 1.9;
+  opacity: .8;
+}
+.alb-empty code {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, .12);
+}
+
+/* 暗色主题 */
+[data-theme="dark"] .alb-head,
+html.dark .alb-head { border-bottom-color: rgba(192, 82, 63, .4); }
+[data-theme="dark"] .alb-card,
+html.dark .alb-card { border-color: rgba(255, 255, 255, .12); }
+[data-theme="dark"] .alb-card:hover,
+html.dark .alb-card:hover { border-color: rgba(192, 82, 63, .6); }
+[data-theme="dark"] .alb-thumb,
+html.dark .alb-thumb { background: rgba(255, 255, 255, .05); }
+
+@media (max-width: 768px) {
+  .alb-title { font-size: 22px; }
+  .alb-grid { gap: 12px; }
+  .alb-lightbox { padding: 0 8px; gap: 4px; }
+  .alb-lb-figure { max-width: calc(100vw - 88px); }
+  .alb-lb-figure img { max-height: 72vh; }
+  .alb-lb-prev { left: 4px; }
+  .alb-lb-next { right: 4px; }
+  .alb-lb-close { top: 12px; right: 12px; }
+}

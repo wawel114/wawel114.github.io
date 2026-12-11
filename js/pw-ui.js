@@ -44,7 +44,7 @@
       $('pw-a-save').disabled = false;
       $('pw-a-save-wrap').style.display = 'block';
       $('pw-grid-write').style.display = 'grid';
-      setMsg('pw-msg-write', '好了。a.png 只暂存在当前页面，点上面按钮保存；b.png 在下面，别外传。');
+      setMsg('pw-msg-write', '好了。');
     } catch (e) {
       setMsg('pw-msg-write', '出错：' + (e && e.message ? e.message : e), true);
     } finally {
@@ -55,7 +55,7 @@
   // a.png 不自动保存、不驻留在页面上：点按钮先问一句，再走系统另存为 / 下载。
   $('pw-a-save').onclick = async function () {
     if (!aPngUrl) return;
-    if (!window.confirm('这是密码本 a.png：谁拿到它都能读出密码。\n确定要保存吗？')) return;
+    if (!window.confirm('保存 a.png？')) return;
     $('pw-a-save').disabled = true;
     try {
       var blob = await (await fetch(aPngUrl)).blob();
@@ -84,7 +84,7 @@
       }
       aPngUrl = null;
       $('pw-a-save-wrap').style.display = 'none';
-      setMsg('pw-msg-write', 'a.png 已保存，页面不再保留。b.png 还在下面，别外传。');
+      setMsg('pw-msg-write', '已保存。');
     } catch (e) {
       $('pw-a-save').disabled = false;
       setMsg('pw-msg-write', '保存失败：' + (e && e.message ? e.message : e), true);
