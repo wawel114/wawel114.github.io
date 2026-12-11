@@ -116,12 +116,57 @@
   color: #eee;
 }
 .alb-lb-name { font-size: 15px; font-weight: 600; }
+.alb-lb-actions { display: inline-flex; align-items: center; gap: 16px; }
 .alb-lb-dl {
   font-size: 13px;
   color: #f0a898;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
   padding-bottom: 1px;
+}
+.alb-lb-dec {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 999px;
+  background: rgba(192, 82, 63, .85);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+.alb-lb-dec:hover:not(:disabled) { background: #c0523f; border-color: #c0523f; }
+.alb-lb-dec:disabled { opacity: .6; cursor: wait; }
+.alb-lb-secret {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+}
+.alb-lb-secret[hidden] { display: none; }
+.alb-lb-secret-val {
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 700;
+  word-break: break-all;
+  user-select: all;
+}
+.alb-lb-secret-val.err { font-size: 13px; font-weight: 500; color: #ffd9d4; }
+.alb-lb-copy {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
 }
 .alb-lb-close, .alb-lb-prev, .alb-lb-next {
   position: absolute;
