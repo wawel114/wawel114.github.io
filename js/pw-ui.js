@@ -11,18 +11,24 @@
     el.className = 'pw-msg' + (isErr ? ' err' : '');
   }
 
-  $('pw-tab-write').onclick = function () {
-    $('pw-tab-write').classList.add('on');
-    $('pw-tab-read').classList.remove('on');
-    $('pw-panel-write').classList.add('on');
-    $('pw-panel-read').classList.remove('on');
-  };
-  $('pw-tab-read').onclick = function () {
-    $('pw-tab-read').classList.add('on');
-    $('pw-tab-write').classList.remove('on');
-    $('pw-panel-read').classList.add('on');
-    $('pw-panel-write').classList.remove('on');
-  };
+  var tabs = [
+    ['pw-tab-write', 'pw-panel-write'],
+    ['pw-tab-read', 'pw-panel-read'],
+    ['pw-tab-album', 'pw-panel-album']
+  ];
+  function activate(target) {
+    tabs.forEach(function (t) {
+      var on = t[0] === target;
+      $(t[0]).classList.toggle('on', on);
+      $(t[1]).classList.toggle('on', on);
+    });
+  }
+  tabs.forEach(function (t) {
+    $(t[0]).onclick = function () { activate(t[0]); };
+  });
+
+  // 从旧相册地址跳过来时带 #pw-album，自动切到相册 tab
+  if (location.hash === '#pw-album') activate('pw-tab-album');
 
   $('pw-btn-write').onclick = async function () {
     var file = $('pw-file-write').files[0];

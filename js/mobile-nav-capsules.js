@@ -38,7 +38,6 @@
     addPill('阴暗角落', '/dark-corner/');
     addPill('工具箱', '/toolbox/');
     addPill('密码本', '/password-book/');
-    addPill('相册', '/album/');
     addPill('更新日志', '/changelog/');
     addPill('回到未来', '/y2k/');
 
