@@ -18,7 +18,7 @@
     ['工具箱', '/toolbox/'],
     ['密码本', '/password-book/'],
     ['更新日志', '/changelog/'],
-    ['回到未来', 'https://frutigeraeroarchive.org/']
+    ['Frutiger Aero Archive', 'https://frutigeraeroarchive.org/']
   ];
 
   function build() {

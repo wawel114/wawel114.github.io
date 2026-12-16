@@ -41,7 +41,7 @@
     addPill('工具箱', '/toolbox/');
     addPill('密码本', '/password-book/');
     addPill('更新日志', '/changelog/');
-    addPill('回到未来', 'https://frutigeraeroarchive.org/');
+    addPill('Frutiger Aero Archive', 'https://frutigeraeroarchive.org/');
 
     // 分类
     var cats = aside.querySelector('.card-categories');

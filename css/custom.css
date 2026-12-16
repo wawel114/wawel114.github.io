@@ -368,7 +368,10 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .section-nav-inner::-webkit-scrollbar { display: none; }
 
   .section-nav-item {
     padding: 7px 18px;
