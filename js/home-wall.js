@@ -6,14 +6,14 @@
  * 不会插入任何节点、不加载图片，文章详情页观感完全不受影响。
  * 图片路径 /images/home-wall/01-12.webp（本地静态资源）：
  *   左侧 01-06、右侧 07-12，各 6 张互不重复。
- * 每张停留 60 秒（图少，切太快会晃眼），CSS 淡入 1.1s。
+ * 每张停留 10 秒，CSS 淡入 1.1s。
  * ------------------------------------------------------------------
  */
 (function () {
   'use strict';
   if (!document.body || !document.body.classList.contains('home-wall-page')) return;
 
-  var PER_SIDE = 6, fade = 60000; // 每侧 6 张，60 秒换一张
+  var PER_SIDE = 6, fade = 10000; // 每侧 6 张，10 秒换一张
   var LABELS = { left: 'CANDY BALL · 和服', right: 'KYOTO · 和服' };
   var START = { left: 1, right: 7 }; // 左侧从 01 起、右侧从 07 起，两组不重叠
 
