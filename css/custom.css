@@ -294,15 +294,6 @@
   #aside-content .mnav-pill:active {
     opacity: .7;
   }
-
-  /* 站点信息小字 */
-  #aside-content .mnav-info {
-    margin-top: 6px;
-    color: var(--font-color);
-    opacity: .6;
-    font-size: 12px;
-    line-height: 1.5;
-  }
 }
 
 /* ------------------------------------------------------------------

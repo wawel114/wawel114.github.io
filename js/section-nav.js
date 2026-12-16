@@ -11,7 +11,9 @@
 (function () {
   'use strict';
 
-  var items = [
+  // 栏目列表来自 site-sections.js（两端的唯一数据源），
+  // 下面的兜底只在数据源没加载出来时生效，正常不会用到。
+  var items = window.SITE_SECTIONS || [
     ['软件', '/software/'],
     ['随笔', '/essays/'],
     ['阴暗角落', '/dark-corner/'],
