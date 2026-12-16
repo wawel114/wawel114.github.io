@@ -18,7 +18,7 @@
     ['工具箱', '/toolbox/'],
     ['密码本', '/password-book/'],
     ['更新日志', '/changelog/'],
-    ['回到未来', '/y2k/']
+    ['回到未来', 'https://frutigeraeroarchive.org/']
   ];
 
   function build() {
@@ -33,10 +33,12 @@
     var html = '<div class="section-nav-inner">';
     items.forEach(function (it) {
       var base = it[1];
-      var active = here === base || here === base.replace(/\/$/, '') ||
-        here.indexOf(base) === 0;
+      var external = /^https?:\/\//.test(base);
+      var active = !external && (here === base || here === base.replace(/\/$/, '') ||
+        here.indexOf(base) === 0);
       html += '<a class="section-nav-item' + (active ? ' active' : '') +
-        '" href="' + base + '">' + it[0] + '</a>';
+        '" href="' + base + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') +
+        '>' + it[0] + '</a>';
     });
     html += '</div>';
     nav.innerHTML = html;
